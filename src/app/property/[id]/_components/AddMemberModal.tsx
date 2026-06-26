@@ -30,13 +30,24 @@ export default function AddMemberModal({ propertyId, isOpen, currentMembers, onC
     const [error, setError] = useState('');
     const [isPending, setIsPending] = useState(false);
 
+    const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
     useEffect(() => {
         const searchUser = async () => {
-            if(!email) {
+            if (!email) {
                 setFoundUser(null);
                 setUserId('');
-                return
+                setError('');
+                return;
             }
+
+            if (!isValidEmail(email)) {
+                setFoundUser(null);
+                setUserId('');
+                setError('');
+                return;
+            }
+
             const existingMember = currentMembers.some((member) => member.user.email === email);
             if (existingMember) {
                 setFoundUser(null);
@@ -44,20 +55,24 @@ export default function AddMemberModal({ propertyId, isOpen, currentMembers, onC
                 setError('This user is already a member.');
                 return;
             }
+
             try {
                 setError('');
                 const data = await memberByEmail(email);
-                if (data?.error) {
+
+                if (data?.error || !data?.id) {
                     setFoundUser(null);
                     setUserId('');
-                    return
-                };
+                    setError('Add as email and invite user');
+                    return;
+                }
+
                 setFoundUser(data);
                 setUserId(data.id);
             } catch (err: any) {
                 setFoundUser(null);
                 setUserId('');
-                setError("Could not find a member with that email.");
+                setError('Add as email and invite user');
             }
         };
 
@@ -66,18 +81,27 @@ export default function AddMemberModal({ propertyId, isOpen, currentMembers, onC
         }, 500);
 
         return () => clearTimeout(delayDebounce);
-    }, [email]);
+    }, [email, currentMembers]);
 
     if (!isOpen) return null;
 
     async function handleSubmit() {
         setError('');
         setIsPending(true);
-        const result = await addMember(propertyId, {
-            userId,
-            role,
-            rentAmount: role === 'TENANT' && rentAmount ? parseFloat(rentAmount) : undefined,
-        });
+
+        const body = foundUser
+            ? {
+                userId,
+                role,
+                rentAmount: role === 'TENANT' && rentAmount ? parseFloat(rentAmount) : undefined,
+            }
+            : {
+                email,
+                role,
+                rentAmount: role === 'TENANT' && rentAmount ? parseFloat(rentAmount) : undefined,
+            };
+
+        const result = await addMember(propertyId, body);
 
         setIsPending(false);
 
@@ -177,10 +201,14 @@ export default function AddMemberModal({ propertyId, isOpen, currentMembers, onC
                     </button>
                     <button
                         onClick={handleSubmit}
-                        disabled={isPending || !userId}
+                        disabled={isPending || !isValidEmail(email)}
                         className="flex-1 bg-black hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed rounded-lg py-2 text-sm font-semibold text-white hover:text-black transition-all duration-500 cursor-pointer"
                     >
-                        {isPending ? 'Adding...' : 'Add Member'}
+                        {isPending
+                            ? 'Adding...'
+                            : foundUser
+                                ? 'Add Member'
+                                : 'Add & Invite'}
                     </button>
                 </div>
             </div>

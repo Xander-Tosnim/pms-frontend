@@ -1,6 +1,5 @@
 'use server';
 
-import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 export async function signInWithEmail(prevState: any, formData: FormData) {
@@ -15,16 +14,7 @@ export async function signInWithEmail(prevState: any, formData: FormData) {
 
     const data = await response.json();
 
-    if(!response.ok) {
-        return { error: data.message || 'Invalid Credentials' };
-    }
+    if(!response.ok) return { error: data.message || 'Invalid Credentials' };
 
-    const cookieStore = await cookies();
-    cookieStore.set('access_token', data.access_token, {
-        httpOnly: true,
-        secure: false,
-        maxAge: 60 * 60 * 24 * 3
-    });
-
-    redirect('/dashboard');
+    redirect('/verify');
 }

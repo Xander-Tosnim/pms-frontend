@@ -15,10 +15,10 @@ export default function PropertyById() {
         getPropertyById(id as string).then((data) => setData(data))
     }, [modalOpen])
 
-    if (!data) return <div className="animate-ping">Please Wait a moment......</div>
+    if (!data) return <div className="ml-60 animate-ping">Please Wait a moment......</div>
 
     return (
-        <div className="ml-6 mt-6 min-w-4xl">
+        <div className="ml-60 mt-6 min-w-4xl">
             <div>
                 <h1 className="text-6xl uppercase tracking-widest underline decoration-4 decoration-dashed font-bold">{data.name}</h1>
                 <div className="text-lg">
@@ -38,7 +38,7 @@ export default function PropertyById() {
                             Add New Member
                         </button>
                     </div>
-                    <MemberCard members={data.property_members} />
+                    <MemberCard members={data.property_members} invitedMembers={data.invitations} />
                 </div>
             </div>
             <AddMemberModal

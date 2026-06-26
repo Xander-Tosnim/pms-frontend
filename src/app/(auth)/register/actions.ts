@@ -1,7 +1,6 @@
 'use server';
 
 import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
 
 export async function registerWithEmail(prevState: any, formData: FormData) {
     const name = formData.get('name') as string;
@@ -18,12 +17,5 @@ export async function registerWithEmail(prevState: any, formData: FormData) {
     const data = await response.json();
     if (!response.ok) return { error: data.message || 'Something Went Wrong' };
 
-    const cookieStore = await cookies();
-    cookieStore.set('access_token', data.access_token, {
-        httpOnly: true,
-        secure: false,
-        maxAge: 60 * 60 * 24 * 3
-    });
-
-    redirect('/dashboard');
+    redirect('/verify');
 }

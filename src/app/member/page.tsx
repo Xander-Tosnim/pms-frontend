@@ -15,7 +15,7 @@ export default function MemberPage() {
     }, [])
 
     return (
-        <div className="ml-6 mt-6 min-w-4xl">
+        <div className="ml-60 mt-6 min-w-4xl">
             <div className="">
                 <h1 className="text-4xl uppercase font-bold">Member</h1>
                 <div className="border max-w-xs" />

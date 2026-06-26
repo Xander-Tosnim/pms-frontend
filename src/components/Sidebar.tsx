@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function Sidebar({ route }: { route: string }) {
     const user = useUser();
     return (
-        <div className="min-h-screen left-0 min-w-50 border-r flex items-center justify-between flex-col border-white">
+        <div className="min-h-screen fixed left-0 min-w-50 border-r flex items-center justify-between flex-col border-white">
             <div className="mt-4">
                 <h1 className="text-2xl">P_M_S</h1>
             </div>

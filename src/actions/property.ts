@@ -40,6 +40,7 @@ export async function createProperty(body: {
   size: string;
   type: string;
   description?: string;
+  units: Array<any>;
 }) {
   const cookieStore = await cookies();
   const token = cookieStore.get('access_token')?.value;

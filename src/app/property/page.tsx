@@ -9,11 +9,19 @@ export default function Property() {
     const [modalOpen, setModalOpen] = useState<boolean>(false);
     const [properties, setProperties] = useState<any[]>([]);
 
+    console.log(properties)
+
     useEffect(() => {
         getCurrentProperties().then((data) => {
-            if (Array.isArray(data)) setProperties(data)
+            if (Array.isArray(data)) setProperties(data);
         });
-    }, [modalOpen]);
+    }, []);
+
+    const handleCreateSuccess = async () => {
+        const data = await getCurrentProperties();
+        if (Array.isArray(data)) setProperties(data);
+        setModalOpen(false);
+    };
 
     return (
         <div className="ml-60 mt-6 min-w-4xl">
@@ -36,6 +44,7 @@ export default function Property() {
             <CreatePropertyModal
                 isOpen={modalOpen}
                 onClose={() => setModalOpen(false)}
+                onSuccess={handleCreateSuccess}
             />
         </div>
     )

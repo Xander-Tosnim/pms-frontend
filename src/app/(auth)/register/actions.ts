@@ -17,5 +17,5 @@ export async function registerWithEmail(prevState: any, formData: FormData) {
     const data = await response.json();
     if (!response.ok) return { error: data.message || 'Something Went Wrong' };
 
-    redirect('/verify');
+    redirect(`/login?email=${encodeURIComponent(email)}`);
 }

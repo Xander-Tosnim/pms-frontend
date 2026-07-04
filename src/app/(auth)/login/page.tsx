@@ -1,12 +1,23 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState, useEffect } from 'react';
 import { signInWithEmail } from './actions';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 
 export default function Login() {
 
   const [state, formAction, isPending] = useActionState(signInWithEmail, null);
+  const [email, setEmail] = useState('');
+  const searchParams = useSearchParams();
+
+   useEffect(() => {
+          const queryEmail = searchParams.get('email');
+          if (queryEmail) {
+              setEmail(queryEmail);
+          }
+      }, [searchParams]);
+  
 
   return (
     <form action={formAction}
@@ -19,6 +30,8 @@ export default function Login() {
       <div className='flex flex-col gap-1.5 w-sm'>
         <label htmlFor="email" className="block text-sm font-medium text-gray-100">Email address</label>
         <input id="email" name="email" type="email" required placeholder="john@my-company.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           className="block rounded-md w-full bg-white/5 px-2 py-1.5 placeholder:text-gray-500 text-white outline-1 outline-white/10  focus:outline-gray-200" />
       </div>
 

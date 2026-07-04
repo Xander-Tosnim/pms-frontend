@@ -26,7 +26,6 @@ export default function AddMemberModal({ propertyId, isOpen, currentMembers, onC
     const [userId, setUserId] = useState('');
     const [foundUser, setFoundUser] = useState<FetchedUser | null>(null);
     const [role, setRole] = useState<MemberRole>('TENANT');
-    const [rentAmount, setRentAmount] = useState('');
     const [error, setError] = useState('');
     const [isPending, setIsPending] = useState(false);
 
@@ -93,12 +92,10 @@ export default function AddMemberModal({ propertyId, isOpen, currentMembers, onC
             ? {
                 userId,
                 role,
-                rentAmount: role === 'TENANT' && rentAmount ? parseFloat(rentAmount) : undefined,
             }
             : {
                 email,
                 role,
-                rentAmount: role === 'TENANT' && rentAmount ? parseFloat(rentAmount) : undefined,
             };
 
         const result = await addMember(propertyId, body);
@@ -114,7 +111,6 @@ export default function AddMemberModal({ propertyId, isOpen, currentMembers, onC
         setUserId('');
         setFoundUser(null);
         setRole('TENANT');
-        setRentAmount('');
         onSuccess();
         onClose();
     }
@@ -176,20 +172,6 @@ export default function AddMemberModal({ propertyId, isOpen, currentMembers, onC
                         ))}
                     </select>
                 </div>
-
-                {/* Rent Amount — only shown when TENANT */}
-                {role === 'TENANT' && (
-                    <div className="flex flex-col gap-1.5">
-                        <label className="text-sm text-gray-300">Rent Amount</label>
-                        <input
-                            type="number"
-                            value={rentAmount}
-                            onChange={(e) => setRentAmount(e.target.value)}
-                            placeholder="e.g. 1500.00"
-                            className="bg-white/5 border border-white/10 rounded-md px-3 py-2 text-white placeholder:text-gray-500 focus:outline-none focus:border-gray-500"
-                        />
-                    </div>
-                )}
 
                 {error && (
                     <p className="text-red-400 text-sm">{error}</p>

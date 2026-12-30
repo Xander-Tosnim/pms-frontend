@@ -34,7 +34,7 @@ export default function UnitCard({ units, invitations }: { units: any[]; invitat
                                 >
                                     <div className="flex min-w-35 items-center justify-center bg-white px-4 py-6">
                                         <p className="text-center text-xl font-black tracking-[0.2em] text-black">
-                                            {unit.name}
+                                            {unit.name || "(NO NAME)"}
                                         </p>
                                     </div>
 

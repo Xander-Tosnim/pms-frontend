@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-export async function registerWithEmail(prevState: any, formData: FormData) {
+export async function registerWithEmail(prevState: unknown, formData: FormData) {
     const name = formData.get('name') as string;
     const phone = formData.get('phone') as string;
     const email = (formData.get('email') as string)?.trim().toLowerCase();

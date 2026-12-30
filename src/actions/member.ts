@@ -2,7 +2,7 @@
 
 import { cookies } from 'next/headers';
 
-export async function addMember(propertyId: string, body: { userId?: string; email?: string; role: string; rentAmount?: number }) {
+export async function addMember(propertyId: string, body: { email?: string; role: string; unitId?: string }) {
     const cookieStore = await cookies();
     const token = cookieStore.get('access_token')?.value;
     if (!token) return { error: 'Not authenticated' };

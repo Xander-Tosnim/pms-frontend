@@ -18,12 +18,10 @@ export default function PropertyById() {
         getPropertyById(id as string).then((data) => setData(data))
     }, [memberModalOpen])
 
-    console.log(data);
-
     if (!data) return <div className="ml-60 animate-ping">Please Wait a moment......</div>
 
     return (
-        <div className="ml-60 mt-6 max-w-6xl">
+        <div className="lg:ml-60 mt-6 mx-5">
             <div>
                 <h1 className="text-6xl uppercase tracking-widest underline decoration-4 decoration-dashed font-bold">{data.name}</h1>
                 <div className="text-lg">
@@ -35,7 +33,7 @@ export default function PropertyById() {
                 </div>
                 <div className="my-3">
                     <div className="flex justify-between items-center mb-4">
-                        <h2 className="tracking-wider text-5xl font-extrabold underline decoration-3">Members:</h2>
+                        <h2 className="tracking-wider text-3xl lg:text-5xl font-extrabold underline decoration-3">Members:</h2>
                         <button
                             className="text-lg border hover:border-black py-2 px-6 hover:px-10 rounded-full hover:bg-white hover:text-black transition-all duration-500 ease-in-out cursor-pointer antialiased"
                             onClick={() => setMemberModalOpen(true)}

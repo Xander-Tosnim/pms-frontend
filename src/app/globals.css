@@ -1,21 +1,55 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Minecraft";
+  src: url("/minecraft-font/MinecraftRegular-Bmg3.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  /* Background */
   --background: #ffffff;
   --foreground: #171717;
+
+  /* HiveBeezer - Honey & Forest */
+  --primary: #D99A18;
+  --primary-light: #F5BD45;
+
+  --secondary: #174C3C;
+  --secondary-light: #28745A;
 }
 
 @theme inline {
+  /* Background */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Brand Colors */
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-light: var(--secondary-light);
+
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-minecraft: "Minecraft", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+    /* Dark Theme Colors */
+    --primary: #F5BD45;
+    --primary-light: #FFD477;
+
+    --secondary: #65A88C;
+    --secondary-light: #80BDA2;
   }
 }
 

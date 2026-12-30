@@ -9,8 +9,6 @@ export default function Property() {
     const [modalOpen, setModalOpen] = useState<boolean>(false);
     const [properties, setProperties] = useState<any[]>([]);
 
-    console.log(properties)
-
     useEffect(() => {
         getCurrentProperties().then((data) => {
             if (Array.isArray(data)) setProperties(data);
@@ -24,7 +22,7 @@ export default function Property() {
     };
 
     return (
-        <div className="ml-60 mt-6 min-w-4xl">
+        <div className="lg:ml-60 mt-6 mx-5">
             <div className="">
                 <h1 className="text-4xl uppercase font-bold">Property</h1>
                 <div className="border max-w-xs" />

@@ -21,7 +21,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <UserProvider user={user}>
       <div className='flex'>
-        <Sidebar route='dashboard'/>
+        <Sidebar />
         {children}
       </div>
     </UserProvider>

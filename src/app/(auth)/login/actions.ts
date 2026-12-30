@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 
-export async function signInWithEmail(prevState: any, formData: FormData) {
+export async function signInWithEmail(prevState: unknown, formData: FormData) {
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
 

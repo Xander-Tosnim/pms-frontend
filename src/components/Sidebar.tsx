@@ -22,7 +22,7 @@ export default function Sidebar() {
             />
             <div className={`min-h-screen bg-black lg:bg-transparent fixed ${isOpen? "" : "-translate-x-52"} lg:translate-x-0 lg:left-0 min-w-50 border-r flex items-center justify-between flex-col transition-transform duration-300 border-white z-10`}>
                 <div className="mt-4">
-                    <h1 className="text-2xl font-minecraft">HiveBeezeer</h1>
+                    <h1 className="text-2xl font-minecraft">HiveBeezerr</h1>
                 </div>
                 <div className="border-t-4 border-b-4 flex flex-col gap-1 py-4 border-gray-300 w-full">
 
